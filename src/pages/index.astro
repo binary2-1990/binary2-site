@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro'
-import { SERVICES, SKILLS, PROFILE, PROJECTS, u, contactHref } from '../site'
-const contact = contactHref()
+import { SERVICES, SKILLS, PROFILE, PROJECTS, u } from '../site'
+import ContactForm from '../components/ContactForm.astro'
 ---
 <Base>
   <section id="top" class="hero">
@@ -109,9 +109,7 @@ const contact = contactHref()
       <p class="eyebrow mono">04 — Contact</p>
       <h2>お問い合わせ</h2>
       <p class="muted">サービスについてのご質問、共同開発のご相談などはお気軽にどうぞ。</p>
-      {contact
-        ? <a class="btn btn-primary btn-lg" href={contact} data-track="cta_click" data-label="home_contact">お問い合わせする</a>
-        : <p class="muted">お問い合わせ窓口は準備中です。</p>}
+      <ContactForm source="home" />
     </div>
   </section>
 </Base>

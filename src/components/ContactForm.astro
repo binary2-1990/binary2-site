@@ -1,0 +1,56 @@
+---
+// サイト内お問い合わせフォーム（Formspree 経由で運営者のメールに届く。アドレスはページに出ない）
+import { SITE, u, contactHref } from '../site'
+interface Props { source: string; defaultTopic?: string }
+const { source, defaultTopic = 'サービスについて' } = Astro.props
+const id = SITE.formspreeId
+const fallback = contactHref()
+const topics = ['サービスを作りたい（共同開発の相談）', 'サービスについて', 'その他']
+---
+{id ? (
+  <form class="contact-form" action={`https://formspree.io/f/${id}`} method="POST" data-source={source}>
+    <div class="field-row">
+      <label>お名前<input name="name" required maxlength="80" autocomplete="name" /></label>
+      <label>メールアドレス<input name="email" type="email" required autocomplete="email" /></label>
+    </div>
+    <label>ご用件
+      <select name="topic">
+        {topics.map((t) => <option selected={t === defaultTopic}>{t}</option>)}
+      </select>
+    </label>
+    <label>内容<textarea name="message" required rows="6" maxlength="4000" placeholder="アイデアの段階でも構いません。"></textarea></label>
+    <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <input type="hidden" name="source" value={source} />
+    <p class="muted small">送信内容はフォーム送信サービス Formspree（米国）を経由して届きます。<a href={u('/privacy')}>プライバシーポリシー</a>に同意のうえ送信してください。</p>
+    <button type="submit" class="btn btn-primary btn-lg">送信する</button>
+    <p class="form-status" role="status" aria-live="polite"></p>
+  </form>
+) : fallback ? (
+  <a class="btn btn-primary btn-lg" href={fallback} data-track="cta_click" data-label={`${source}_contact`}>お問い合わせする</a>
+) : (
+  <p class="muted">お問い合わせ窓口は準備中です。</p>
+)}
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.contact-form').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault()
+      const status = form.querySelector('.form-status')!
+      const btn = form.querySelector('button')!
+      btn.disabled = true
+      status.textContent = '送信しています…'
+      const data = new FormData(form)
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+        if (!res.ok) throw new Error(String(res.status))
+        form.reset()
+        status.textContent = '送信しました。内容を確認のうえ、ご返信します。'
+        ;(window as any).gtag?.('event', 'contact_submit', { label: String(data.get('topic')), page: location.pathname })
+      } catch {
+        status.textContent = '送信できませんでした。時間をおいて、もう一度お試しください。'
+      } finally {
+        btn.disabled = false
+      }
+    })
+  })
+</script>

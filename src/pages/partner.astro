@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro'
-import { SERVICES, PROFILE, u, contactHref } from '../site'
-const contact = contactHref()
+import { SERVICES, PROFILE, u } from '../site'
+import ContactForm from '../components/ContactForm.astro'
 
 const fits = [
   'サービスのアイデアはあるが、Webの作り方がわからない',
@@ -43,9 +43,7 @@ const faqs = [
         アイデアの整理から開発、決済、公開、その後の改善まで、受託先ではなくパートナーとして一緒に進めます。
       </p>
       <div class="hero-actions">
-        {contact
-          ? <a href={contact} class="btn btn-primary" data-track="cta_click" data-label="partner_hero">無料で相談する</a>
-          : <a href="#partner-contact" class="btn btn-primary" data-track="cta_click" data-label="partner_hero">相談について</a>}
+        <a href="#partner-contact" class="btn btn-primary" data-track="cta_click" data-label="partner_hero">無料で相談する</a>
         <a href="#partner-works" class="btn btn-ghost" data-track="cta_click" data-label="partner_hero_works">作ったものを見る</a>
       </div>
     </div>
@@ -152,9 +150,7 @@ const faqs = [
       <p class="eyebrow mono">Contact</p>
       <h2>まずは、アイデアを聞かせてください。</h2>
       <p class="muted">ご相談は無料です。まだ形になっていない段階でも構いません。</p>
-      {contact
-        ? <a class="btn btn-primary btn-lg" href={contact} data-track="cta_click" data-label="partner_bottom">無料で相談する</a>
-        : <p class="muted">お問い合わせ窓口は準備中です。</p>}
+      <ContactForm source="partner" defaultTopic="サービスを作りたい（共同開発の相談）" />
     </div>
   </section>
 </Base>

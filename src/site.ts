@@ -4,7 +4,9 @@ export const SITE = {
   // 公開URL。GitHub Pages ではワークフローの SITE_URL が優先される。独自ドメインを取ったら差し替え
   url: process.env.SITE_URL || 'https://binary2-1990.github.io/binary2-site',
   email: '', // 公開用の連絡先。空のあいだは「準備中」と表示（独自ドメイン＋Email Routing での転送推奨）
-  // お問い合わせフォームのURL（Googleフォームなど）。入れるとメールより優先してボタンに使う
+  // Formspree のフォームID（https://formspree.io/f/xxxxxxx の xxxxxxx）。入れるとサイト内フォームが有効になる
+  formspreeId: '',
+  // 外部のお問い合わせフォームURL（Googleフォームなど）。formspreeId が空のときのボタン先
   contactFormUrl: '',
   github: 'https://github.com/binary2-1990',
   // GA4 の測定ID（G-XXXXXXXXXX）。空なら計測タグを出さない。ワークフローの PUBLIC_GA_ID が優先

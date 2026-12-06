@@ -134,7 +134,8 @@ h1, h2, h3, h4 { line-height: 1.35; margin: 0; letter-spacing: .01em; }
 .role { color: var(--accent); font-size: .9rem; letter-spacing: .04em; margin-bottom: 14px !important; }
 .sub-head { font-size: 1rem; font-weight: 600; color: var(--muted); margin: 64px 0 16px; letter-spacing: .04em; }
 .service-img { cursor: pointer; }
-button.btn { font-family: inherit; cursor: pointer; }
+button.btn { font-family: inherit; cursor: pointer; border: 0; }
+button.btn-ghost { border: 1px solid #bcd6e6; }
 
 /* partner page */
 .line-list { list-style: none; padding: 0; margin: 0; }
@@ -164,3 +165,17 @@ button.btn { font-family: inherit; cursor: pointer; }
   .split, .mini-works { grid-template-columns: 1fr; gap: 24px; }
   .offer-grid, .steps { grid-template-columns: 1fr; gap: 24px; }
 }
+
+/* contact form */
+.contact-form { text-align: left; max-width: 640px; margin: 28px auto 0; display: grid; gap: 18px; }
+.contact-form label { display: grid; gap: 6px; font-size: .9rem; font-weight: 500; }
+.contact-form input, .contact-form select, .contact-form textarea { font: inherit; font-weight: 400; color: var(--text); background: #fff; border: 1px solid #c9dce8; border-radius: 8px; padding: 11px 14px; }
+.contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus { outline: 2px solid var(--sky); outline-offset: 1px; border-color: var(--accent); }
+.contact-form .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.contact-form .btn { justify-self: center; margin-top: 0; }
+.contact-form button[disabled] { opacity: .6; }
+.contact-form p { margin: 0; }
+.contact-form a { color: var(--accent); text-decoration: underline; }
+.form-status { text-align: center; color: var(--accent); min-height: 1.5em; }
+.hp { position: absolute; left: -9999px; }
+@media (max-width: 600px) { .contact-form .field-row { grid-template-columns: 1fr; } }

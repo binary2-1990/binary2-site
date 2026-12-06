@@ -1,8 +1,9 @@
 // サイト全体の設定。公開前にここだけ書き換えればOK。
 export const SITE = {
   name: 'binary2',
-  url: 'https://binary2.example', // 独自ドメインを取ったら差し替え
-  email: 'contact@binary2.example', // 公開用の連絡先（Cloudflare Email Routing などで転送推奨）
+  // 公開URL。GitHub Pages ではワークフローの SITE_URL が優先される。独自ドメインを取ったら差し替え
+  url: process.env.SITE_URL || 'https://binary2-1990.github.io/binary2-site',
+  email: '', // 公開用の連絡先。空のあいだは「準備中」と表示（独自ドメイン＋Email Routing での転送推奨）
   github: 'https://github.com/binary2-1990',
   description:
     'binary2は、AIとWebで小さな業務課題を解くサービスをつくる個人の開発スタジオです。',
@@ -48,3 +49,6 @@ export const SKILLS = [
   { area: 'AI', items: ['Claude API', 'Tool Use / エージェント設計', 'システムプロンプト設計', 'PDF・画像の読み取り'] },
   { area: 'インフラ・決済', items: ['AWS', 'Render / Cloudflare', 'Stripe Billing', 'Docker'] },
 ]
+
+// サブパス配信（GitHub Pages の /binary2-site/ など）でもリンクが壊れないようにする
+export const u = (path: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + path

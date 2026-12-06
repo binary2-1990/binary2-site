@@ -13,8 +13,11 @@ npm run build    # dist/ に出力
 - `src/site.ts` … ドメイン・連絡先メール・サービス/実績/スキルの文面。サービスの公開URLが決まったら `url` を入れると「サービスサイトへ」ボタンが出ます
 - `public/works/` … サービスの画面画像
 
-## 公開（Cloudflare Pages）
-1. Cloudflare ダッシュボード → Workers & Pages → Create → Pages → Connect to Git でこのリポジトリを選ぶ
-2. Framework preset: Astro（Build command `npm run build`、Output `dist`）
-3. 独自ドメインを Custom domains に追加し、`src/site.ts` の `url` / `email` を差し替え
-4. 連絡先メールは Cloudflare Email Routing で `contact@<ドメイン>` → 個人のGmail へ転送（無料、個人アドレスを公開しない）
+## 公開
+### いま：GitHub Pages（自動）
+`main` に push すると `.github/workflows/deploy.yml` がビルドして https://binary2-1990.github.io/binary2-site/ に公開します。
+
+### 独自ドメインを付けるとき
+- GitHub Pages のまま：Settings → Pages → Custom domain にドメインを入れ、workflow の `SITE_URL` をそのドメイン、`BASE_PATH` を `/` に変更
+- Cloudflare Pages に移す：Workers & Pages → Create → Pages → Connect to Git でこのリポジトリを選び、Framework preset は Astro（`npm run build` / `dist`）。環境変数は不要
+- 連絡先メールは Cloudflare Email Routing で `contact@<ドメイン>` → 個人のGmail に転送し、`src/site.ts` の `email` に入れる（個人アドレスを公開しない）

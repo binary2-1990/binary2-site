@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css'
-import { SITE } from '../site'
+import { SITE, u } from '../site'
 interface Props { title?: string; description?: string }
 const { title, description = SITE.description } = Astro.props
 const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} — AIとWebで、小さな課題を解くサービスを`
@@ -18,17 +18,17 @@ const year = new Date().getFullYear()
     <meta property="og:type" content="website" />
     <meta property="og:url" content={new URL(Astro.url.pathname, SITE.url)} />
     <meta name="theme-color" content="#0b0d10" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={u("/favicon.svg")} type="image/svg+xml" />
   </head>
   <body>
     <header class="site-header">
       <div class="container nav">
-        <a href="/" class="logo"><span class="logo-mark">b2</span>binary2</a>
+        <a href={u("/")} class="logo"><span class="logo-mark">b2</span>binary2</a>
         <nav>
-          <a href="/#services">サービス</a>
-          <a href="/#works">実績</a>
-          <a href="/#about">About</a>
-          <a href="/#contact" class="nav-cta">お問い合わせ</a>
+          <a href={u("/#services")}>サービス</a>
+          <a href={u("/#works")}>実績</a>
+          <a href={u("/#about")}>About</a>
+          <a href={u("/#contact")} class="nav-cta">お問い合わせ</a>
         </nav>
       </div>
     </header>
@@ -36,12 +36,12 @@ const year = new Date().getFullYear()
     <footer class="site-footer">
       <div class="container footer-inner">
         <div>
-          <a href="/" class="logo"><span class="logo-mark">b2</span>binary2</a>
+          <a href={u("/")} class="logo"><span class="logo-mark">b2</span>binary2</a>
           <p class="muted small">AIとWebで、小さな課題を解くサービスを。</p>
         </div>
         <nav class="footer-links">
-          <a href="/company">運営者情報</a>
-          <a href="/privacy">プライバシーポリシー</a>
+          <a href={u("/company")}>運営者情報</a>
+          <a href={u("/privacy")}>プライバシーポリシー</a>
           <a href={SITE.github} rel="noopener">GitHub</a>
         </nav>
       </div>

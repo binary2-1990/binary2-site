@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro'
-import { SITE, SERVICES, WORKS, SKILLS } from '../site'
+import { SITE, SERVICES, WORKS, SKILLS, u } from '../site'
 ---
 <Base>
   <section class="hero">
@@ -27,7 +27,7 @@ import { SITE, SERVICES, WORKS, SKILLS } from '../site'
       <div class="service-list">
         {SERVICES.map((s) => (
           <article class="service">
-            <div class="service-img"><img src={s.image} alt={`${s.name} の画面`} width="960" height="600" loading="lazy" /></div>
+            <div class="service-img"><img src={u(s.image)} alt={`${s.name} の画面`} width="960" height="600" loading="lazy" /></div>
             <div class="service-body">
               <div class="service-title">
                 <h3>{s.name}</h3>
@@ -108,7 +108,9 @@ import { SITE, SERVICES, WORKS, SKILLS } from '../site'
       <p class="eyebrow mono">04 — Contact</p>
       <h2>お問い合わせ</h2>
       <p class="muted">サービスについてのご質問、導入のご相談、取材などはメールでお気軽にどうぞ。</p>
-      <a class="btn btn-primary btn-lg mono" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      {SITE.email
+        ? <a class="btn btn-primary btn-lg mono" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        : <p class="btn btn-ghost btn-lg">お問い合わせ窓口は準備中です</p>}
     </div>
   </section>
 </Base>

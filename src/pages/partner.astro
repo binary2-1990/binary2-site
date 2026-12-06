@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro'
-import { SERVICES, PROFILE, u } from '../site'
+import { SERVICES, TRACK, STRENGTHS, u } from '../site'
 import ContactForm from '../components/ContactForm.astro'
 
 const fits = [
@@ -19,6 +19,28 @@ const offers = [
   { title: '運用と改善', body: 'アクセス解析を見ながら、使われ方に合わせて改善を続けます。運用の手間が少ない構成を最初から選びます。' },
 ]
 
+const plans = [
+  {
+    name: '相見積もりより安く',
+    sub: '通常プラン',
+    body: '最初に作る範囲を決めて、固定の金額でお見積もりします。他社のお見積もりをお持ちの方は、お見せいただければ、同じ内容をそれより安い金額でご提示します。',
+    note: '見積もりの内容を確認のうえ、ご提示します。内容によってはお受けできない場合があります。',
+  },
+  {
+    name: '初期費用0円',
+    sub: 'レベニューシェアプラン',
+    body: '開発費はいただかず、サービス公開後の売上の一部を一定期間いただく形です。手元資金がなくても始められ、サービスが伸びるほどお互いに報われます。',
+    note: '事業の内容と見込みを伺い、双方が合意できた場合に限ります。',
+    featured: true,
+  },
+  {
+    name: '公開後の保守・改善',
+    sub: '月額',
+    body: 'サーバーの管理、不具合の修正、アクセス解析をもとにした改善を月額でお受けします。運用費が小さく済む構成を最初から選びます。',
+    note: '',
+  },
+]
+
 const steps = [
   { title: 'ご相談', body: 'アイデアの段階で大丈夫です。目的、想定する利用者、ご予算を伺います。' },
   { title: '範囲と見積もり', body: '最初に作る範囲を決め、固定の金額と期間でお見積もりします。' },
@@ -28,7 +50,8 @@ const steps = [
 
 const faqs = [
   { q: 'Webの知識がまったくなくても大丈夫ですか？', a: 'はい。専門用語を使わずにご説明し、決めていただくことは選択肢の形でお伝えします。' },
-  { q: '予算が限られています。', a: '最初に作る範囲を小さくすることで、ご予算に合わせます。他社の見積もりがあれば、比較のうえでご相談ください。長くご一緒できる場合は、成果報酬を組み合わせる形もご相談できます。' },
+  { q: '本当に他社より安くなりますか？', a: '他社のお見積もりをお見せいただければ、同じ内容をそれより安い金額でご提示します。営業担当や管理部門を持たず、一人で企画から運用まで担当しているためです。見積もりの内容を確認のうえ、お受けできない場合はその旨をお伝えします。' },
+  { q: '初期費用0円とはどういう仕組みですか？', a: '開発費の代わりに、公開後の売上の一部を一定期間いただく形です。割合や期間は、事業の内容を伺ったうえでご相談して決めます。' },
   { q: '公開後の保守もお願いできますか？', a: 'はい。月額での保守・改善をお受けしています。サーバー代などの実費が最小限になる構成をご提案します。' },
   { q: 'どんな依頼でも受けてもらえますか？', a: '個人の方・小さなチームの方の、長く育てていくサービスを中心にお受けしています。内容によってはお断りすることがあります。' },
 ]
@@ -39,8 +62,8 @@ const faqs = [
       <p class="eyebrow mono">For founders</p>
       <h1>あなたのアイデアを、<br />動くサービスに。</h1>
       <p class="lead">
-        binary2は、自分でもSaaSを企画・開発・運営している個人の開発者です。
-        アイデアの整理から開発、決済、公開、その後の改善まで、受託先ではなくパートナーとして一緒に進めます。
+        binary2は、自分でもSaaSを立ち上げ、運営している開発者です。
+        相見積もりより安い金額で、または初期費用0円で。アイデアの整理から開発、決済、公開、その後の改善まで、パートナーとして一緒に進めます。
       </p>
       <div class="hero-actions">
         <a href="#partner-contact" class="btn btn-primary" data-track="cta_click" data-label="partner_hero">無料で相談する</a>
@@ -114,24 +137,50 @@ const faqs = [
     </div>
   </section>
 
-  <section id="partner-profile" class="section">
-    <div class="container split">
-      <div>
-        <p class="eyebrow mono">05 — Profile</p>
-        <h2>担当するのは</h2>
+  <section id="partner-pricing" class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow mono">05 — Pricing</p>
+        <h2>料金の考え方</h2>
+        <p class="muted">開発会社に頼むより安く。資金がなければ、初期費用0円で。</p>
       </div>
-      <div class="about-text">
-        <p class="role">{PROFILE.roles}</p>
-        {PROFILE.summary.map((p) => <p>{p}</p>)}
-        <a href={u('/#about')} class="link-arrow" data-track="cta_click" data-label="partner_profile_more">スキルの詳細を見る →</a>
+      <div class="plans">
+        {plans.map((p) => (
+          <div class:list={['plan', { featured: p.featured }]}>
+            <p class="plan-sub">{p.sub}</p>
+            <h3>{p.name}</h3>
+            <p class="muted">{p.body}</p>
+            {p.note && <p class="plan-note">※{p.note}</p>}
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
-  <section id="partner-faq" class="section section-alt">
+  <section id="partner-why" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow mono">06 — Why binary2</p>
+        <h2>サービスを運営してきた開発者だから</h2>
+        <p class="muted">SIerとデータサイエンスの現場を経て、副業でSaaSを立ち上げ、運用してきました。</p>
+      </div>
+      <ol class="track">
+        {TRACK.map((t) => (
+          <li><h3>{t.stage}</h3><p class="muted">{t.body}</p></li>
+        ))}
+      </ol>
+      <div class="strengths">
+        {STRENGTHS.map((st) => (
+          <div class="offer"><h3>{st.title}</h3><p class="muted">{st.body}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="partner-faq" class="section">
     <div class="container narrow">
       <div class="section-head">
-        <p class="eyebrow mono">06 — FAQ</p>
+        <p class="eyebrow mono">07 — FAQ</p>
         <h2>よくある質問</h2>
       </div>
       <div class="faq">
@@ -145,7 +194,7 @@ const faqs = [
     </div>
   </section>
 
-  <section id="partner-contact" class="section">
+  <section id="partner-contact" class="section section-alt">
     <div class="container contact">
       <p class="eyebrow mono">Contact</p>
       <h2>まずは、アイデアを聞かせてください。</h2>

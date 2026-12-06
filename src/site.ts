@@ -38,30 +38,26 @@ export const SERVICES = [
   },
 ]
 
-export const PROFILE = {
-  roles: 'SE / データサイエンティスト / DXエンジニア',
-  summary: [
-    '理学修士（東京の大学院）を経て、SE・Web開発・データサイエンスなど幅広いIT分野を経験してきました。',
-    'FileMaker の業務アプリから、Vue / Nuxt の Web サービス、Python のデータ分析、GAS・Tableau・LLM を使った DX 推進まで、上流の要件整理から実装・運用まで一人称でこなせるのが強みです。',
-    '最近は Claude API を使った AI 機能の設計と、決済まで含めた小さな SaaS づくりに力を入れています。',
-  ],
-}
-
-export const SKILLS = [
-  { area: 'Web開発', items: ['Vue.js / Nuxt', 'TypeScript / Node.js', 'Next.js / React', 'Flutter'] },
-  { area: 'AI・データ', items: ['Claude API / LLM', 'Python（データ分析）', 'Tableau', 'プロンプト・エージェント設計'] },
-  { area: '業務・DX', items: ['FileMaker', 'Google Apps Script', '業務フローの整理', '要件定義'] },
-  { area: 'クラウド・DB', items: ['AWS', 'Supabase / PostgreSQL', 'Stripe（決済）', 'Docker'] },
+// これまでの歩み（実績として見せる。個人の経歴紹介にはしない）
+export const TRACK = [
+  { stage: 'SIer', body: '業務システムの要件定義・設計・開発・運用を経験。お客様の業務を理解して、仕様に落とし込む力を身につけました。' },
+  { stage: 'データサイエンス', body: 'データ分析と業務のDX推進に携わり、数字をもとに改善を回す考え方を身につけました。' },
+  { stage: '副業でSaaSを立ち上げ', body: '副業として業務向けSaaSを一つ立ち上げ、有料のお客様を獲得し、現在も運用を続けています。' },
+  { stage: 'binary2', body: 'その経験をもとに、AIを使った小さなSaaSを自社で企画・開発・運営しながら、サービスを作りたい方の立ち上げを支援しています。' },
 ]
 
-// 個人開発の実績（サービス欄以外）
-export const PROJECTS = [
-  {
-    name: 'Water Search',
-    kind: '個人開発・湧水／名水スポット検索サイト',
-    body: '全国の湧水・名水百選・滝・渓谷などを、都道府県とカテゴリから探せるサイト。オープンデータを収集・整形して数千ページを自動生成し、SEOと計測まで一人で設計しました。Vue + Firebase から Flutter、さらに Next.js へと、目的に合わせて作り直しています。',
-    tags: ['Next.js', 'TypeScript', 'Supabase', 'Python', 'GA4'],
-  },
+// binary2 に頼む理由
+export const STRENGTHS = [
+  { title: '作って終わりにしない', body: '自分でもサービスを立ち上げ、売上を立てて運用しています。集客、課金、解約、問い合わせ対応まで、公開後に起きることを前提に設計します。' },
+  { title: '相見積もりより安く', body: '一人で企画から運用まで担当し、営業や管理のコストがかからないため、開発会社より低い金額でお受けできます。' },
+  { title: '初期費用0円も選べる', body: '開発費をいただく代わりに、公開後の売上の一部を分け合う形も選べます。うまくいくほど、こちらも報われる関係です。' },
+]
+
+export const SKILLS = [
+  { area: 'Web開発', items: ['Vue.js / Nuxt', 'TypeScript / Node.js', 'Next.js / React', 'スマホ対応の画面設計'] },
+  { area: 'AI・データ', items: ['生成AI（Claude API）の組み込み', '画像・PDFの読み取り', 'データ分析（Python）', 'ダッシュボード（Tableau）'] },
+  { area: '業務・DX', items: ['要件定義・業務フロー整理', '業務アプリ（FileMaker）', 'Google Apps Script', '既存業務の自動化'] },
+  { area: '公開・運用', items: ['AWS / クラウド', 'データベース設計', 'Stripe（サブスク決済）', 'アクセス解析と改善'] },
 ]
 
 // サブパス配信（GitHub Pages の /binary2-site/ など）でもリンクが壊れないようにする

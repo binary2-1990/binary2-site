@@ -179,3 +179,27 @@ button.btn-ghost { border: 1px solid #bcd6e6; }
 .form-status { text-align: center; color: var(--accent); min-height: 1.5em; }
 .hp { position: absolute; left: -9999px; }
 @media (max-width: 600px) { .contact-form .field-row { grid-template-columns: 1fr; } }
+
+/* track record / strengths / plans */
+.track { list-style: none; padding: 0; margin: 0 0 56px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; counter-reset: t; }
+.track li { position: relative; padding: 28px 24px 0 0; border-top: 2px solid var(--line); }
+.track li::before { content: ""; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid var(--accent); }
+.track li:last-child { border-top-color: var(--sky); }
+.track h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 6px; }
+.track p { margin: 0; font-size: .92rem; }
+.strengths { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.skills-4 { grid-template-columns: repeat(4, 1fr); }
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+.plan { border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; background: #fff; display: flex; flex-direction: column; }
+.plan.featured { border-color: var(--sky); box-shadow: 0 0 0 3px var(--accent-soft); }
+.plan-sub { color: var(--accent); font-size: .78rem; letter-spacing: .08em; margin: 0 0 4px; }
+.plan h3 { font-size: 1.35rem; font-weight: 600; margin-bottom: 12px; }
+.plan p { margin: 0 0 12px; font-size: .93rem; }
+.plan-note { font-size: .8rem !important; color: var(--muted); margin-top: auto !important; padding-top: 8px; border-top: 1px dashed var(--line); }
+.pc { display: inline; }
+@media (max-width: 820px) {
+  .track, .strengths, .plans, .skills-4 { grid-template-columns: 1fr; }
+  .track li { padding: 20px 0 20px 24px; border-top: 0; border-left: 2px solid var(--line); }
+  .track li::before { top: 24px; left: -7px; }
+  .pc { display: none; }
+}

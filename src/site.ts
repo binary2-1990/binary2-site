@@ -8,7 +8,7 @@ export const SITE = {
   contactFormUrl: '',
   github: 'https://github.com/binary2-1990',
   // GA4 の測定ID（G-XXXXXXXXXX）。空なら計測タグを出さない。ワークフローの PUBLIC_GA_ID が優先
-  gaId: process.env.PUBLIC_GA_ID || '',
+  gaId: process.env.PUBLIC_GA_ID || 'G-KYCBMDQWPR',
   description:
     'binary2は、AIとWebで小さな業務課題を解くサービスをつくる個人の開発スタジオです。',
 }

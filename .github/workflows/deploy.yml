@@ -3,6 +3,11 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+    # SNS投稿のキューや投稿記録の更新ではサイトを作り直さない
+    paths-ignore:
+      - 'promo/**'
+      - 'scripts/promo/**'
+      - '.github/workflows/promo-*.yml'
   workflow_dispatch:
 
 permissions:

@@ -1,0 +1,46 @@
+name: SNS投稿（毎朝7:30 JST）
+
+on:
+  schedule:
+    - cron: '30 22 * * *' # UTC 22:30 = 日本時間 7:30
+  workflow_dispatch:
+    inputs:
+      date:
+        description: '投稿する日付（YYYY-MM-DD、空なら今日）'
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: promo-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Variables の PROMO_ENABLED を true にするまでは、投稿せずに内容を表示するだけ
+      - run: node scripts/promo/post.mjs ${{ inputs.date }}
+        env:
+          PROMO_ENABLED: ${{ vars.PROMO_ENABLED }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+      - name: 投稿記録を保存
+        if: always()
+        run: |
+          if git diff --quiet promo/posted.json; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add promo/posted.json
+          git commit -m "Record SNS posts for $(TZ=Asia/Tokyo date +%F)"
+          git push

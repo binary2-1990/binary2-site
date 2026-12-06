@@ -1,0 +1,114 @@
+---
+import Base from '../layouts/Base.astro'
+import { SITE, SERVICES, WORKS, SKILLS } from '../site'
+---
+<Base>
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow mono">binary2 / indie software studio</p>
+      <h1>AIとWebで、<br />小さな課題を解く<br class="sp" />サービスを。</h1>
+      <p class="lead">
+        binary2は、現場の「ちょっと面倒」をAIで自動化する小さなSaaSをつくる個人の開発スタジオです。
+        企画から設計・実装・決済・運用まで、一人で回せる形にして届けます。
+      </p>
+      <div class="hero-actions">
+        <a href="#services" class="btn btn-primary">サービスを見る</a>
+        <a href="#contact" class="btn btn-ghost">お問い合わせ</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow mono">01 — Services</p>
+        <h2>サービス</h2>
+      </div>
+      <div class="service-list">
+        {SERVICES.map((s) => (
+          <article class="service">
+            <div class="service-img"><img src={s.image} alt={`${s.name} の画面`} width="960" height="600" loading="lazy" /></div>
+            <div class="service-body">
+              <div class="service-title">
+                <h3>{s.name}</h3>
+                {s.status && <span class="badge">{s.status}</span>}
+              </div>
+              <p class="service-tagline">{s.tagline}</p>
+              <p class="muted">{s.body}</p>
+              <p class="price mono">{s.price}</p>
+              <ul class="tags">{s.tags.map((t) => <li>{t}</li>)}</ul>
+              {s.url && <a href={s.url} class="btn btn-primary btn-sm" rel="noopener">サービスサイトへ</a>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="works" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow mono">02 — Works</p>
+        <h2>実績</h2>
+      </div>
+      <div class="work-list">
+        {WORKS.map((w) => (
+          <article class="work card">
+            <div class="work-head">
+              <h3>{w.name}</h3>
+              <span class="muted small">{w.kind}</span>
+            </div>
+            <p class="muted">{w.body}</p>
+            <dl class="work-meta">
+              <dt>担当</dt><dd>{w.role}</dd>
+            </dl>
+            <ul class="tags">{w.tags.map((t) => <li>{t}</li>)}</ul>
+            {w.url && <a href={w.url} class="link-arrow" rel="noopener">サービスサイト →</a>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="container about">
+      <div class="section-head">
+        <p class="eyebrow mono">03 — About</p>
+        <h2>binary2について</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            Vue / TypeScript / Node.js を中心に、AWS上での業務システム開発と、Claude API を使ったAI機能の設計を手がけるエンジニアの屋号です。
+          </p>
+          <p>
+            大きなシステムではなく、「料金表を多言語にしたい」「入札情報を毎朝追うのがつらい」といった具体的な困りごとを、
+            低価格のサブスクリプションでずっと解き続けられる形にすることを大事にしています。
+          </p>
+          <ul class="principles">
+            <li><span class="mono accent">→</span> 現場の手間が実際に減ること</li>
+            <li><span class="mono accent">→</span> 小さく作って、長く動かすこと</li>
+            <li><span class="mono accent">→</span> AIは裏方として、確認しやすい形で使うこと</li>
+          </ul>
+        </div>
+        <div class="skills">
+          {SKILLS.map((g) => (
+            <div class="skill-group">
+              <h4 class="mono">{g.area}</h4>
+              <ul>{g.items.map((i) => <li>{i}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section section-alt">
+    <div class="container contact">
+      <p class="eyebrow mono">04 — Contact</p>
+      <h2>お問い合わせ</h2>
+      <p class="muted">サービスについてのご質問、導入のご相談、取材などはメールでお気軽にどうぞ。</p>
+      <a class="btn btn-primary btn-lg mono" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    </div>
+  </section>
+</Base>

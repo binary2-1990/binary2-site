@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro'
+import { SITE, SERVICES } from '../site'
+const rows: [string, string][] = [
+  ['屋号', SITE.name],
+  ['事業内容', 'Webサービス（SaaS）の企画・開発・運営'],
+  ['運営サービス', SERVICES.map((s) => s.name).join('、')],
+  ['代表者', '請求があった場合には遅滞なく開示いたします'],
+  ['所在地', '請求があった場合には遅滞なく開示いたします'],
+  ['連絡先', SITE.email],
+]
+---
+<Base title="運営者情報">
+  <section class="section page">
+    <div class="container narrow">
+      <p class="eyebrow mono">Company</p>
+      <h1 class="page-title">運営者情報</h1>
+      <div class="card">
+        <table class="info-table"><tbody>
+          {rows.map(([k, v]) => <tr><th>{k}</th><td>{v}</td></tr>)}
+        </tbody></table>
+      </div>
+      <p class="muted small">各サービスの「特定商取引法に基づく表記」は、それぞれのサービスサイトに掲載しています。</p>
+    </div>
+  </section>
+</Base>

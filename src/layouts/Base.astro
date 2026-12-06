@@ -1,0 +1,51 @@
+---
+import '../styles/global.css'
+import { SITE } from '../site'
+interface Props { title?: string; description?: string }
+const { title, description = SITE.description } = Astro.props
+const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} — AIとWebで、小さな課題を解くサービスを`
+const year = new Date().getFullYear()
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={new URL(Astro.url.pathname, SITE.url)} />
+    <meta name="theme-color" content="#0b0d10" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav">
+        <a href="/" class="logo"><span class="logo-mark">b2</span>binary2</a>
+        <nav>
+          <a href="/#services">サービス</a>
+          <a href="/#works">実績</a>
+          <a href="/#about">About</a>
+          <a href="/#contact" class="nav-cta">お問い合わせ</a>
+        </nav>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <a href="/" class="logo"><span class="logo-mark">b2</span>binary2</a>
+          <p class="muted small">AIとWebで、小さな課題を解くサービスを。</p>
+        </div>
+        <nav class="footer-links">
+          <a href="/company">運営者情報</a>
+          <a href="/privacy">プライバシーポリシー</a>
+          <a href={SITE.github} rel="noopener">GitHub</a>
+        </nav>
+      </div>
+      <div class="container"><p class="muted small copy">© {year} binary2</p></div>
+    </footer>
+  </body>
+</html>

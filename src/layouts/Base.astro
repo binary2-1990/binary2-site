@@ -17,13 +17,13 @@ const year = new Date().getFullYear()
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={new URL(Astro.url.pathname, SITE.url)} />
-    <meta name="theme-color" content="#0b0d10" />
+    <meta name="theme-color" content="#f5fafd" />
     <link rel="icon" href={u("/favicon.svg")} type="image/svg+xml" />
   </head>
   <body>
     <header class="site-header">
       <div class="container nav">
-        <a href={u("/")} class="logo"><span class="logo-mark">b2</span>binary2</a>
+        <a href={u("/")} class="logo">binary2</a>
         <nav>
           <a href={u("/#services")}>サービス</a>
           <a href={u("/#works")}>実績</a>
@@ -36,7 +36,7 @@ const year = new Date().getFullYear()
     <footer class="site-footer">
       <div class="container footer-inner">
         <div>
-          <a href={u("/")} class="logo"><span class="logo-mark">b2</span>binary2</a>
+          <a href={u("/")} class="logo">binary2</a>
           <p class="muted small">AIとWebで、小さな課題を解くサービスを。</p>
         </div>
         <nav class="footer-links">

@@ -86,9 +86,9 @@ import { SITE, SERVICES, WORKS, SKILLS, u } from '../site'
             低価格のサブスクリプションでずっと解き続けられる形にすることを大事にしています。
           </p>
           <ul class="principles">
-            <li><span class="mono accent">→</span> 現場の手間が実際に減ること</li>
-            <li><span class="mono accent">→</span> 小さく作って、長く動かすこと</li>
-            <li><span class="mono accent">→</span> AIは裏方として、確認しやすい形で使うこと</li>
+            <li>現場の手間が実際に減ること</li>
+            <li>小さく作って、長く動かすこと</li>
+            <li>AIは裏方として、確認しやすい形で使うこと</li>
           </ul>
         </div>
         <div class="skills">
@@ -110,7 +110,7 @@ import { SITE, SERVICES, WORKS, SKILLS, u } from '../site'
       <p class="muted">サービスについてのご質問、導入のご相談、取材などはメールでお気軽にどうぞ。</p>
       {SITE.email
         ? <a class="btn btn-primary btn-lg mono" href={`mailto:${SITE.email}`}>{SITE.email}</a>
-        : <p class="btn btn-ghost btn-lg">お問い合わせ窓口は準備中です</p>}
+        : <p class="muted">お問い合わせ窓口は準備中です。</p>}
     </div>
   </section>
 </Base>

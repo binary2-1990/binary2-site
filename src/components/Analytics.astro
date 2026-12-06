@@ -1,0 +1,44 @@
+---
+// GA4 と、どのサービス・ボタンに興味を持たれたかのイベント計測。
+// 計測したい要素に data-track="イベント名" と data-label="ラベル" を付けるだけで送信される。
+// 送るイベント：
+//   service_click … サービスのボタン・画像のクリック（label = サービス名）
+//   cta_click     … 問い合わせ・相談ボタンなどのクリック（label = ボタンの場所）
+//   section_view  … 各セクションが画面に半分以上表示された（label = セクションID）
+//   outbound_click… 外部リンクのクリック（label = URL）
+import { SITE } from '../site'
+const id = SITE.gaId
+---
+{id && (
+  <>
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${id}`}></script>
+    <script is:inline define:vars={{ id }}>
+      window.dataLayer = window.dataLayer || []
+      function gtag() { dataLayer.push(arguments) }
+      window.gtag = gtag
+      gtag('js', new Date())
+      gtag('config', id)
+
+      document.addEventListener('click', (e) => {
+        const el = e.target.closest('[data-track], a[href^="http"]')
+        if (!el) return
+        if (el.dataset.track) {
+          gtag('event', el.dataset.track, { label: el.dataset.label || el.textContent.trim().slice(0, 60), page: location.pathname })
+        } else if (el.host !== location.host) {
+          gtag('event', 'outbound_click', { label: el.href, page: location.pathname })
+        }
+      })
+
+      const seen = new Set()
+      const io = new IntersectionObserver((entries) => {
+        for (const en of entries) {
+          if (en.isIntersecting && !seen.has(en.target.id)) {
+            seen.add(en.target.id)
+            gtag('event', 'section_view', { label: en.target.id, page: location.pathname })
+          }
+        }
+      }, { threshold: 0.5 })
+      addEventListener('DOMContentLoaded', () => document.querySelectorAll('section[id]').forEach((s) => io.observe(s)))
+    </script>
+  </>
+)}

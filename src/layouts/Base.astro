@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css'
 import { SITE, u } from '../site'
+import Analytics from '../components/Analytics.astro'
 interface Props { title?: string; description?: string }
 const { title, description = SITE.description } = Astro.props
 const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} — AIとWebで、小さな課題を解くサービスを`
@@ -18,6 +19,7 @@ const year = new Date().getFullYear()
     <meta property="og:type" content="website" />
     <meta property="og:url" content={new URL(Astro.url.pathname, SITE.url)} />
     <meta name="theme-color" content="#f5fafd" />
+    <Analytics />
     <link rel="icon" href={u("/favicon.svg")} type="image/svg+xml" />
   </head>
   <body>
@@ -26,8 +28,9 @@ const year = new Date().getFullYear()
         <a href={u("/")} class="logo">binary2</a>
         <nav>
           <a href={u("/#services")}>サービス</a>
+          <a href={u("/partner")}>サービスを作りたい方へ</a>
           <a href={u("/#about")}>About</a>
-          <a href={u("/#contact")} class="nav-cta">お問い合わせ</a>
+          <a href={u("/#contact")} class="nav-cta" data-track="cta_click" data-label="header_contact">お問い合わせ</a>
         </nav>
       </div>
     </header>

@@ -1,0 +1,160 @@
+---
+import Base from '../layouts/Base.astro'
+import { SERVICES, PROFILE, u, contactHref } from '../site'
+const contact = contactHref()
+
+const fits = [
+  'サービスのアイデアはあるが、Webの作り方がわからない',
+  '開発会社に見積もりを取ったら、予算を大きく超えてしまった',
+  'まずは小さく作って、本当に使われるか確かめたい',
+  'AIを使って、手作業を減らす仕組みを作りたい',
+  '作って終わりではなく、改善まで相談できる相手がほしい',
+]
+
+const offers = [
+  { title: '企画の整理', body: 'やりたいことを伺い、最初に作る機能を一緒に絞り込みます。作らないものを決めるのも大事な仕事です。' },
+  { title: 'MVPの開発', body: '画面・データベース・管理画面まで、実際に使える最小限のサービスを作ります。' },
+  { title: 'AIの組み込み', body: '画像や文書の読み取り、文章の生成・要約、自動採点など、Claude API を使った機能を設計します。' },
+  { title: '決済と公開', body: 'Stripe によるサブスクリプション課金、ドメイン、ホスティング、特商法表記などの公開準備まで対応します。' },
+  { title: '運用と改善', body: 'アクセス解析を見ながら、使われ方に合わせて改善を続けます。運用の手間が少ない構成を最初から選びます。' },
+]
+
+const steps = [
+  { title: 'ご相談', body: 'アイデアの段階で大丈夫です。目的、想定する利用者、ご予算を伺います。' },
+  { title: '範囲と見積もり', body: '最初に作る範囲を決め、固定の金額と期間でお見積もりします。' },
+  { title: '開発', body: '数週間ごとに動く画面を見ていただきながら進めます。' },
+  { title: '公開・改善', body: '公開後は、使われ方を見ながら一緒に次の一手を決めます。' },
+]
+
+const faqs = [
+  { q: 'Webの知識がまったくなくても大丈夫ですか？', a: 'はい。専門用語を使わずにご説明し、決めていただくことは選択肢の形でお伝えします。' },
+  { q: '予算が限られています。', a: '最初に作る範囲を小さくすることで、ご予算に合わせます。他社の見積もりがあれば、比較のうえでご相談ください。長くご一緒できる場合は、成果報酬を組み合わせる形もご相談できます。' },
+  { q: '公開後の保守もお願いできますか？', a: 'はい。月額での保守・改善をお受けしています。サーバー代などの実費が最小限になる構成をご提案します。' },
+  { q: 'どんな依頼でも受けてもらえますか？', a: '個人の方・小さなチームの方の、長く育てていくサービスを中心にお受けしています。内容によってはお断りすることがあります。' },
+]
+---
+<Base title="サービスを作りたい方へ" description="アイデアはあるけれど作り方がわからない方へ。binary2が企画から開発・決済・公開・改善まで、パートナーとして一緒にサービスを作ります。">
+  <section id="partner-top" class="hero">
+    <div class="container">
+      <p class="eyebrow mono">For founders</p>
+      <h1>あなたのアイデアを、<br />動くサービスに。</h1>
+      <p class="lead">
+        binary2は、自分でもSaaSを企画・開発・運営している個人の開発者です。
+        アイデアの整理から開発、決済、公開、その後の改善まで、受託先ではなくパートナーとして一緒に進めます。
+      </p>
+      <div class="hero-actions">
+        {contact
+          ? <a href={contact} class="btn btn-primary" data-track="cta_click" data-label="partner_hero">無料で相談する</a>
+          : <a href="#partner-contact" class="btn btn-primary" data-track="cta_click" data-label="partner_hero">相談について</a>}
+        <a href="#partner-works" class="btn btn-ghost" data-track="cta_click" data-label="partner_hero_works">作ったものを見る</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="partner-fit" class="section">
+    <div class="container split">
+      <div>
+        <p class="eyebrow mono">01 — For you</p>
+        <h2>こんな方に</h2>
+      </div>
+      <ul class="line-list">{fits.map((f) => <li>{f}</li>)}</ul>
+    </div>
+  </section>
+
+  <section id="partner-offer" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow mono">02 — What I do</p>
+        <h2>できること</h2>
+      </div>
+      <div class="offer-grid">
+        {offers.map((o, i) => (
+          <div class="offer">
+            <span class="offer-no mono">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{o.title}</h3>
+            <p class="muted">{o.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="partner-works" class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow mono">03 — Works</p>
+        <h2>binary2が作ったサービス</h2>
+        <p class="muted">企画から開発、決済、LPまで、すべて一人で作りました。同じ進め方であなたのサービスも作れます。</p>
+      </div>
+      <div class="mini-works">
+        {SERVICES.map((s) => (
+          <a class="mini-work" href={u('/#services')} data-track="service_click" data-label={`partner_${s.name}`}>
+            <img src={u(s.image)} alt={`${s.name} の画面`} width="960" height="600" loading="lazy" />
+            <h3>{s.name}</h3>
+            <p class="muted small">{s.tagline}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="partner-flow" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow mono">04 — Flow</p>
+        <h2>進め方</h2>
+      </div>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li>
+            <span class="step-no mono">STEP {i + 1}</span>
+            <h3>{s.title}</h3>
+            <p class="muted">{s.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="partner-profile" class="section">
+    <div class="container split">
+      <div>
+        <p class="eyebrow mono">05 — Profile</p>
+        <h2>担当するのは</h2>
+      </div>
+      <div class="about-text">
+        <p class="role">{PROFILE.roles}</p>
+        {PROFILE.summary.map((p) => <p>{p}</p>)}
+        <a href={u('/#about')} class="link-arrow" data-track="cta_click" data-label="partner_profile_more">スキルの詳細を見る →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="partner-faq" class="section section-alt">
+    <div class="container narrow">
+      <div class="section-head">
+        <p class="eyebrow mono">06 — FAQ</p>
+        <h2>よくある質問</h2>
+      </div>
+      <div class="faq">
+        {faqs.map((f) => (
+          <details data-track="faq_open" data-label={f.q}>
+            <summary>{f.q}</summary>
+            <p class="muted">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="partner-contact" class="section">
+    <div class="container contact">
+      <p class="eyebrow mono">Contact</p>
+      <h2>まずは、アイデアを聞かせてください。</h2>
+      <p class="muted">ご相談は無料です。まだ形になっていない段階でも構いません。</p>
+      {contact
+        ? <a class="btn btn-primary btn-lg" href={contact} data-track="cta_click" data-label="partner_bottom">無料で相談する</a>
+        : <p class="muted">お問い合わせ窓口は準備中です。</p>}
+    </div>
+  </section>
+</Base>

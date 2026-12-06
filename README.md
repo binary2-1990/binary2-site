@@ -13,6 +13,17 @@ npm run build    # dist/ に出力
 - `src/site.ts` … ドメイン・連絡先メール・サービス/実績/スキルの文面。サービスの公開URLが決まったら `url` を入れると「サービスサイトへ」ボタンが出ます
 - `public/works/` … サービスの画面画像
 
+## アクセス解析（GA4）
+1. [Google アナリティクス](https://analytics.google.com/) でプロパティとウェブストリームを作り、測定ID（`G-XXXXXXXXXX`）を控える
+2. このリポジトリの Settings → Secrets and variables → Actions → **Variables** に `PUBLIC_GA_ID` として登録し、Actions から再デプロイ
+3. 送っているイベント（GA4 の「レポート → エンゲージメント → イベント」で見られる。ラベル別に見るには「管理 → カスタム定義」で `label` をイベントスコープのディメンションに登録）
+   - `service_click`：サービスの画像・ボタンのクリック（label＝サービス名）
+   - `cta_click`：問い合わせ・相談などのボタン（label＝ボタンの場所）
+   - `section_view`：各セクションが半分以上表示された（label＝セクションID）
+   - `faq_open`：よくある質問の開閉（label＝質問文）
+   - `outbound_click`：外部リンク
+   計測したい要素を増やすときは `data-track="イベント名" data-label="ラベル"` を付けるだけ
+
 ## 公開
 ### いま：GitHub Pages（自動）
 `main` に push すると `.github/workflows/deploy.yml` がビルドして https://binary2-1990.github.io/binary2-site/ に公開します。

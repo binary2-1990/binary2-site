@@ -127,3 +127,40 @@ h1, h2, h3, h4 { line-height: 1.35; margin: 0; letter-spacing: .01em; }
   .sp { display: inline; }
 }
 @media (max-width: 480px) { .skills { grid-template-columns: 1fr; } }
+
+/* shared blocks */
+.split { display: grid; grid-template-columns: 1fr 1.3fr; gap: 56px; align-items: start; }
+.split .btn { margin-top: 8px; }
+.role { color: var(--accent); font-size: .9rem; letter-spacing: .04em; margin-bottom: 14px !important; }
+.sub-head { font-size: 1rem; font-weight: 600; color: var(--muted); margin: 64px 0 16px; letter-spacing: .04em; }
+.service-img { cursor: pointer; }
+button.btn { font-family: inherit; cursor: pointer; }
+
+/* partner page */
+.line-list { list-style: none; padding: 0; margin: 0; }
+.line-list li { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.line-list li:first-child { border-top: 1px solid var(--line); }
+.offer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 32px; }
+.offer { border-top: 2px solid var(--sky); padding-top: 18px; }
+.offer-no, .step-no { color: var(--accent); font-size: .75rem; letter-spacing: .12em; }
+.offer h3, .steps h3 { font-size: 1.1rem; font-weight: 600; margin: 6px 0 8px; }
+.offer p, .steps p { margin: 0; font-size: .92rem; }
+.mini-works { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+.mini-work img { border-radius: var(--radius); border: 1px solid var(--line); margin-bottom: 14px; box-shadow: 0 18px 40px -22px rgba(19,41,61,.3); }
+.mini-work h3 { font-size: 1.1rem; font-weight: 600; }
+.mini-work p { margin: 4px 0 0; }
+.section-head > p.muted { margin-top: 12px; }
+.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; counter-reset: s; }
+.steps li { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.faq details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+.faq details:first-child { border-top: 1px solid var(--line); }
+.faq summary { cursor: pointer; font-weight: 500; list-style: none; position: relative; padding-right: 28px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 4px; top: 0; color: var(--accent); font-size: 1.2rem; line-height: 1.5; }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { margin: 10px 0 0; }
+
+@media (max-width: 820px) {
+  .split, .mini-works { grid-template-columns: 1fr; gap: 24px; }
+  .offer-grid, .steps { grid-template-columns: 1fr; gap: 24px; }
+}

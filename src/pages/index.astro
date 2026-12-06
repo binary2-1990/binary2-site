@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro'
-import { SITE, SERVICES, WORKS, SKILLS, u } from '../site'
+import { SITE, SERVICES, SKILLS, u } from '../site'
 ---
 <Base>
   <section class="hero">
@@ -45,35 +45,10 @@ import { SITE, SERVICES, WORKS, SKILLS, u } from '../site'
     </div>
   </section>
 
-  <section id="works" class="section section-alt">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow mono">02 — Works</p>
-        <h2>実績</h2>
-      </div>
-      <div class="work-list">
-        {WORKS.map((w) => (
-          <article class="work card">
-            <div class="work-head">
-              <h3>{w.name}</h3>
-              <span class="muted small">{w.kind}</span>
-            </div>
-            <p class="muted">{w.body}</p>
-            <dl class="work-meta">
-              <dt>担当</dt><dd>{w.role}</dd>
-            </dl>
-            <ul class="tags">{w.tags.map((t) => <li>{t}</li>)}</ul>
-            {w.url && <a href={w.url} class="link-arrow" rel="noopener">サービスサイト →</a>}
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <section id="about" class="section">
     <div class="container about">
       <div class="section-head">
-        <p class="eyebrow mono">03 — About</p>
+        <p class="eyebrow mono">02 — About</p>
         <h2>binary2について</h2>
       </div>
       <div class="about-grid">
@@ -105,7 +80,7 @@ import { SITE, SERVICES, WORKS, SKILLS, u } from '../site'
 
   <section id="contact" class="section section-alt">
     <div class="container contact">
-      <p class="eyebrow mono">04 — Contact</p>
+      <p class="eyebrow mono">03 — Contact</p>
       <h2>お問い合わせ</h2>
       <p class="muted">サービスについてのご質問、導入のご相談、取材などはメールでお気軽にどうぞ。</p>
       {SITE.email

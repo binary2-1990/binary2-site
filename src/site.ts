@@ -32,17 +32,6 @@ export const SERVICES = [
   },
 ]
 
-export const WORKS = [
-  {
-    name: '夜レジ',
-    kind: 'ナイトワーク向けクラウドPOS／店舗管理SaaS（共同開発）',
-    body: 'キャバクラ・ガールズバー・スナックなど向けのクラウドPOS。技術戦略とAI機能の設計を担当し、店舗オーナーが自然言語で売上やキャストの数字を聞けるAIチャット（Tool Use で既存APIを呼び出す構成）の設計を担当しています。',
-    role: '技術戦略・AI機能設計',
-    tags: ['Vue.js', 'TypeScript', 'Node.js', 'AWS', 'Claude API'],
-    url: 'https://yoruno.jp/reji/',
-  },
-]
-
 export const SKILLS = [
   { area: 'フロントエンド', items: ['Vue.js / Nuxt', 'TypeScript', 'レスポンシブUI'] },
   { area: 'バックエンド', items: ['Node.js', 'PostgreSQL / Prisma', 'REST API設計'] },

@@ -23,11 +23,11 @@ import ContactForm from '../components/ContactForm.astro'
     <div class="container">
       <div class="section-head">
         <p class="eyebrow mono">01 — Services</p>
-        <h2>運営中のサービス</h2>
+        <h2>binary2のサービス</h2>
       </div>
-      <div class="service-list">
+      <div class="service-grid">
         {SERVICES.map((s) => (
-          <article class="service">
+          <article class="service-card">
             <a class="service-img" href={s.url || undefined} data-track="service_click" data-label={s.name}>
               <img src={u(s.image)} alt={`${s.name} の画面`} width="960" height="600" loading="lazy" />
             </a>
@@ -37,9 +37,8 @@ import ContactForm from '../components/ContactForm.astro'
                 {s.status && <span class="badge">{s.status}</span>}
               </div>
               <p class="service-tagline">{s.tagline}</p>
-              <p class="muted">{s.body}</p>
-              <p class="price">{s.price}</p>
-              <ul class="tags">{s.tags.map((t) => <li>{t}</li>)}</ul>
+              <p class="muted small">{s.body}</p>
+              <p class="price small">{s.price}</p>
               {s.url
                 ? <a href={s.url} class="btn btn-primary btn-sm" rel="noopener" data-track="service_click" data-label={s.name}>サービスサイトへ</a>
                 : <button type="button" class="btn btn-ghost btn-sm" data-track="service_click" data-label={`${s.name}（公開前）`} onclick="this.textContent='公開までもう少しお待ちください'">公開を待つ</button>}

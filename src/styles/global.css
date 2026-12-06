@@ -203,3 +203,16 @@ button.btn-ghost { border: 1px solid #bcd6e6; }
   .track li::before { top: 24px; left: -7px; }
   .pc { display: none; }
 }
+
+/* service grid */
+.service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 28px; }
+.service-card { display: flex; flex-direction: column; }
+.service-card .service-img { display: block; margin-bottom: 18px; box-shadow: 0 14px 30px -18px rgba(19,41,61,.3); }
+.service-card .service-title h3 { font-size: 1.15rem; }
+.service-card .service-tagline { font-size: .9rem; margin: 4px 0 8px; }
+.service-card .service-body { display: flex; flex-direction: column; flex: 1; }
+.service-card .service-body .btn { align-self: flex-start; margin-top: auto; }
+.service-card .price { margin: 4px 0 14px; }
+.mini-works { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 960px) { .service-grid, .mini-works { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .service-grid, .mini-works { grid-template-columns: 1fr; } }

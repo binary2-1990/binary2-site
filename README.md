@@ -26,7 +26,7 @@ npm run build    # dist/ に出力
 
 ## 公開
 ### いま：GitHub Pages（自動）
-`main` に push すると `.github/workflows/deploy.yml` がビルドして https://binary2-1990.github.io/binary2-site/ に公開します。
+`main` に push すると `.github/workflows/deploy.yml` がビルドして https://sub-work-1990.github.io/binary2-site/ に公開します。
 
 ### 独自ドメインを付けるとき
 - GitHub Pages のまま：Settings → Pages → Custom domain にドメインを入れ、workflow の `SITE_URL` をそのドメイン、`BASE_PATH` を `/` に変更

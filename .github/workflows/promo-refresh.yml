@@ -1,0 +1,25 @@
+name: Threadsトークンの延長（毎週月曜）
+
+on:
+  schedule:
+    - cron: '0 1 * * 1'
+  workflow_dispatch:
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    if: vars.PROMO_ENABLED == 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # 新しいトークンをSecretに保存し直すため、Secretsを書き換えられるトークン（PROMO_PAT）が要る
+      - run: |
+          node scripts/promo/refresh-threads.mjs > /tmp/threads-token
+          echo "::add-mask::$(cat /tmp/threads-token)"
+          gh secret set THREADS_TOKEN --repo "$GITHUB_REPOSITORY" < /tmp/threads-token
+          rm /tmp/threads-token
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          GH_TOKEN: ${{ secrets.PROMO_PAT }}

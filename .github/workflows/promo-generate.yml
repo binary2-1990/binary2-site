@@ -1,0 +1,48 @@
+name: SNS投稿案の作成（毎週金曜）
+
+on:
+  schedule:
+    - cron: '0 0 * * 5' # 金曜 9:00 JST に翌週分を作る
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --prefix scripts/promo
+      - id: gen
+        run: |
+          node scripts/promo/generate.mjs
+          if [ -z "$(git status --porcelain promo/queue)" ]; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      # 「Settings → Actions → General → Allow GitHub Actions to create and approve pull requests」をオンにしておく
+      - if: steps.gen.outputs.changed == 'true'
+        run: |
+          file=$(git status --porcelain promo/queue | awk '{print $2}' | head -1)
+          week=$(basename "$file" .json)
+          branch="promo/week-$week"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add promo/queue
+          git commit -m "SNS posts for the week of $week"
+          git push -u origin "$branch"
+          body=$(node -e '
+            const q = require(process.argv[1]);
+            const lines = q.posts.map(p => `### ${p.date}（${p.service}）${p.link ? " リンク付き" : ""}\n\n${p.text}\n`);
+            console.log(["翌週のSNS投稿案です。読んで問題なければマージしてください。直したい文は、このPRの Files changed から編集できます。", "", ...lines].join("\n"));
+          ' "./$file")
+          gh pr create --base main --head "$branch" --title "SNS投稿案：$week の週" --body "$body" --assignee binary2-1990
+        env:
+          GH_TOKEN: ${{ github.token }}

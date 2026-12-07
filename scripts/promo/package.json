@@ -1,0 +1,15 @@
+{
+  "name": "binary2-promo",
+  "private": true,
+  "type": "module",
+  "description": "binary2のSNS自動投稿（X・Threads）と投稿案の自動作成",
+  "scripts": {
+    "check": "node check.mjs",
+    "post": "node post.mjs",
+    "generate": "node generate.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "zod": "^4.6.7"
+  }
+}

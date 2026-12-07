@@ -32,7 +32,7 @@ jobs:
       - run: npm run build
         env:
           # 独自ドメインを付けたら SITE_URL をそのドメインに、BASE_PATH を / に変更
-          SITE_URL: https://binary2-1990.github.io/binary2-site
+          SITE_URL: https://sub-work-1990.github.io/binary2-site
           BASE_PATH: /binary2-site
           # GA4 の測定ID。リポジトリの Settings → Secrets and variables → Actions → Variables に PUBLIC_GA_ID を登録
           PUBLIC_GA_ID: ${{ vars.PUBLIC_GA_ID }}

@@ -1,6 +1,6 @@
 {
   "$comment": "SNS自動投稿の設定。サービスを公開したら url を入れる（空のあいだはポートフォリオのサービス一覧に飛ばす）",
-  "portfolio": "https://binary2-1990.github.io/binary2-site/",
+  "portfolio": "https://sub-work-1990.github.io/binary2-site/",
   "postTimeJst": "07:30",
   "xLinkPostsPerWeek": 2,
   "platforms": ["x", "threads"],
